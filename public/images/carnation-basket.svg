@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <defs><radialGradient id="bg6" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#FDF6F3"/><stop offset="100%" stop-color="#F2E4DC"/></radialGradient></defs>
+  <rect width="400" height="320" rx="20" fill="url(#bg6)"/>
+  <!-- Basket Handle -->
+  <path d="M132 178 C132 75 268 75 268 178" fill="none" stroke="#9C7146" stroke-width="10" stroke-linecap="round"/>
+  <!-- Foliage -->
+  <ellipse cx="145" cy="168" rx="30" ry="15" fill="#3B7A54"/><ellipse cx="255" cy="168" rx="30" ry="15" fill="#3B7A54"/>
+  <!-- Flowers -->
+  <circle cx="165" cy="155" r="24" fill="#F08CA5"/><circle cx="165" cy="155" r="15" fill="#F7B2C4"/>
+  <circle cx="235" cy="155" r="24" fill="#E86D8C"/><circle cx="235" cy="155" r="15" fill="#F59AB2"/>
+  <circle cx="200" cy="142" r="28" fill="#D94B6E"/><circle cx="200" cy="142" r="18" fill="#EE7A98"/>
+  <circle cx="182" cy="172" r="20" fill="#F8C6D3"/><circle cx="218" cy="172" r="20" fill="#F8C6D3"/>
+  <!-- Wicker Basket Body -->
+  <path d="M122 178 L278 178 L254 275 Q250 286 236 286 L164 286 Q150 286 146 275 Z" fill="#C49461" stroke="#9E7142" stroke-width="2.5"/>
+  <path d="M128 205 L272 205 M134 232 L266 232 M141 259 L259 259" stroke="#9E7142" stroke-width="2"/>
+  <rect x="116" y="170" width="168" height="14" rx="7" fill="#AD7D4C"/>
+</svg>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraCraft — Online Florist Shop System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#catalogue" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <div>
+          <span class="brand-name">FloraCraft</span>
+          <span class="brand-sub">Online Florist Shop</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-pill active" data-view="shop" id="navShopBtn">Explore Flowers</button>
+        <button class="nav-pill" data-view="orders" id="navOrdersBtn">My Orders &amp; Track</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="health-badge" id="healthBadge" title="System Service Health">
+          <span class="dot"></span> System Online
+        </span>
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <div id="authControls">
+          <button class="btn btn-primary btn-sm" id="openAuthBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- VIEW 1: SHOPPING STOREFRONT -->
+  <main id="viewShop">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Fresh Handcrafted Blooms • Kolkata &amp; Same-Day Delivery</span>
+          <h1>Send Fresh Flowers &amp; Thoughtful Bouquets Online</h1>
+          <p>
+            Browse seasonal roses, orchids, sunflowers, lilies, and indoor plants. Pick your delivery date and time slot, attach a personalised card, and pay securely.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogue" class="btn btn-primary">Browse Collection</a>
+            <span class="promo-pill">Use code <strong>SAGAR2026</strong> (₹200 off) or <strong>BLOOM10</strong> (10% off)</span>
+          </div>
+        </div>
+        <div class="hero-highlights">
+          <div class="highlight-card">
+            <span class="hl-num">4 Slots</span>
+            <span class="hl-label">Morning, Afternoon, Evening &amp; Midnight</span>
+          </div>
+          <div class="highlight-card">
+            <span class="hl-num">100%</span>
+            <span class="hl-label">Freshness &amp; Live Order Tracking</span>
+          </div>
+          <div class="highlight-card">
+            <span class="hl-num">Secure</span>
+            <span class="hl-label">UPI, Cards, NetBanking, Wallets &amp; COD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-block" id="catalogue">
+      <!-- Category Pills -->
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-category="All">All Products</button>
+        <button class="cat-pill" data-category="Fresh Bouquet">Fresh Bouquets</button>
+        <button class="cat-pill" data-category="Vase Arrangement">Vase Arrangements</button>
+        <button class="cat-pill" data-category="Flower Basket">Flower Baskets</button>
+        <button class="cat-pill" data-category="Potted Plant">Potted Plants</button>
+        <button class="cat-pill" data-category="Gift Box with Flowers">Gift Boxes</button>
+      </div>
+
+      <!-- Search & Multi-Criteria Filter Bar (SRS 3.2.2.2) -->
+      <div class="filter-bar">
+        <div class="filter-field search-field">
+          <label for="searchInput">Search Flowers</label>
+          <div class="search-row">
+            <input type="text" id="searchInput" placeholder="Search by flower name, e.g. Red Roses, Orchid..." />
+            <button class="btn btn-primary btn-sm" id="searchBtn">Search</button>
+          </div>
+        </div>
+        <div class="filter-field">
+          <label for="occasionFilter">Occasion</label>
+          <select id="occasionFilter">
+            <option value="All">All Occasions</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Mother's Day">Mother's Day</option>
+            <option value="Wedding &amp; Engagement">Wedding &amp; Engagement</option>
+            <option value="Housewarming">Housewarming</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="flowerFilter">Flower Type</label>
+          <select id="flowerFilter">
+            <option value="All">All Flowers</option>
+            <option value="Roses">Roses</option>
+            <option value="Orchids">Orchids</option>
+            <option value="Sunflowers">Sunflowers</option>
+            <option value="Tulips">Tulips</option>
+            <option value="Lilies">Lilies</option>
+            <option value="Mixed Seasonal">Mixed Seasonal</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="colourFilter">Colour</label>
+          <select id="colourFilter">
+            <option value="All">All Colours</option>
+            <option value="Red">Red</option>
+            <option value="Pink">Pink</option>
+            <option value="Yellow">Yellow</option>
+            <option value="Purple">Purple</option>
+            <option value="White">White</option>
+            <option value="Green">Green</option>
+          </select>
+        </div>
+        <div class="filter-field budget-field">
+          <label for="budgetSlider">Max Budget: <strong id="budgetValue">₹3,000</strong></label>
+          <input type="range" id="budgetSlider" min="400" max="3000" step="50" value="3000" />
+        </div>
+        <button class="btn btn-outline btn-sm" id="clearFiltersBtn">Reset</button>
+      </div>
+
+      <div class="catalog-meta">
+        <span id="resultCount">Loading floral catalogue...</span>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Customer Support Banner (SRS 2.5 / 4.1) -->
+    <section class="container support-banner">
+      <div>
+        <h3>Need Custom Event Florals or Order Help?</h3>
+        <p>Reach our florist desk at <strong>support@florashop.com</strong> or +91 98300 11223 (8 AM – 10 PM daily).</p>
+      </div>
+      <button class="btn btn-outline" id="supportOrdersBtn">Track Existing Order</button>
+    </section>
+  </main>
+
+  <!-- VIEW 2: MY ORDERS & TRACKING -->
+  <section id="viewOrders" class="container section-block hidden">
+    <div class="section-header">
+      <div>
+        <h2>My Orders &amp; Delivery Tracking</h2>
+        <p class="muted">Track live preparation and dispatch updates, download GST invoices, or cancel eligible orders.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="refreshOrdersBtn">Refresh Orders</button>
+    </div>
+    <div id="ordersList" class="orders-list"></div>
+  </section>
+
+  <!-- CART SLIDE-OVER DRAWER -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping Cart">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Shopping Cart</h3>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Coupon (SAGAR2026 or BLOOM10)" />
+          <button class="btn btn-outline btn-sm" id="applyCouponBtn">Apply</button>
+        </div>
+        <div id="cartSummary" class="price-breakup"></div>
+        <button class="btn btn-primary btn-block" id="proceedCheckoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL: AUTHENTICATION (Login / Register + OTP / Reset Password) -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Customer Account</h3>
+        <button class="icon-btn" data-close="authModal">&times;</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-auth-tab="login">Sign In</button>
+        <button class="tab-btn" data-auth-tab="register">Register</button>
+        <button class="tab-btn" data-auth-tab="reset">Reset Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div id="loginBanner" class="alert hidden"></div>
+        <label for="loginIdentifier">Registered Email or Mobile Number</label>
+        <input type="text" id="loginIdentifier" placeholder="customer@florashop.com" required />
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required />
+        <button type="submit" class="btn btn-primary btn-block">Sign In to OFSS</button>
+        <div class="demo-quick">
+          <span class="muted">Demo Customer:</span>
+          <button type="button" class="link-btn" id="fillCustomerBtn">Customer (password123)</button>
+        </div>
+      </form>
+
+      <!-- Register + OTP Form -->
+      <div id="registerPanel" class="auth-form hidden">
+        <div id="registerBanner" class="alert hidden"></div>
+        <form id="registerForm">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Ananya Chatterjee" required />
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="ananya.test@gmail.com" required />
+          <label for="regMobile">Mobile Number</label>
+          <input type="text" id="regMobile" placeholder="+91 98311 22334" required />
+          <label for="regPassword">Password (min 6 chars)</label>
+          <input type="password" id="regPassword" placeholder="Create password" minlength="6" required />
+          <button type="submit" class="btn btn-primary btn-block">Send Verification OTP</button>
+        </form>
+        <form id="verifyOtpForm" class="hidden" style="margin-top: 12px;">
+          <label for="regOtpInput">Enter 6-Digit Verification OTP</label>
+          <input type="text" id="regOtpInput" placeholder="6-digit OTP" required />
+          <button type="submit" class="btn btn-primary btn-block">Verify &amp; Complete Registration</button>
+        </form>
+      </div>
+
+      <!-- Reset Password via OTP Form -->
+      <div id="resetPanel" class="auth-form hidden">
+        <div id="resetBanner" class="alert hidden"></div>
+        <form id="requestResetForm">
+          <label for="resetIdentifier">Registered Email or Mobile</label>
+          <input type="text" id="resetIdentifier" placeholder="customer@florashop.com" required />
+          <button type="submit" class="btn btn-outline btn-block">Send Reset OTP</button>
+        </form>
+        <form id="confirmResetForm" class="hidden" style="margin-top: 12px;">
+          <label for="resetOtpInput">Enter Reset OTP</label>
+          <input type="text" id="resetOtpInput" placeholder="6-digit OTP" required />
+          <label for="resetNewPassword">New Password</label>
+          <input type="password" id="resetNewPassword" minlength="6" placeholder="New password" required />
+          <button type="submit" class="btn btn-primary btn-block">Reset Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT DETAILS & REVIEWS -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="productModal"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="modalProdTitle">Floral Product Details</h3>
+        <button class="icon-btn" data-close="productModal">&times;</button>
+      </div>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT WIZARD (Recipient -> Review -> Payment Gateway) -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="checkoutModal"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Checkout &amp; Secure Payment</h3>
+        <button class="icon-btn" data-close="checkoutModal">&times;</button>
+      </div>
+
+      <div class="wizard-steps">
+        <span class="step-pill active" id="wizStep1Pill">1. Recipient &amp; Delivery</span>
+        <span class="step-pill" id="wizStep2Pill">2. Review Order</span>
+        <span class="step-pill" id="wizStep3Pill">3. Payment</span>
+      </div>
+
+      <div id="checkoutAlert" class="alert hidden"></div>
+
+      <!-- Step 1: Recipient & Delivery Slot (SRS 3.2.3.3) -->
+      <form id="checkoutStep1" class="wizard-body">
+        <div class="form-grid-2">
+          <div>
+            <label for="recName">Recipient Full Name *</label>
+            <input type="text" id="recName" placeholder="Priya Mukherjee" required />
+          </div>
+          <div>
+            <label for="recPhone">Recipient Contact Number *</label>
+            <input type="text" id="recPhone" placeholder="+91 98741 11223" required />
+          </div>
+          <div class="span-2">
+            <label for="recAddress">Delivery Address *</label>
+            <input type="text" id="recAddress" placeholder="42 Salt Lake Sector V, Kolkata 700091" required />
+          </div>
+          <div>
+            <label for="delDate">Preferred Delivery Date *</label>
+            <input type="date" id="delDate" required />
+          </div>
+          <div>
+            <label for="delSlot">Delivery Time Slot *</label>
+            <select id="delSlot">
+              <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+              <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+              <option value="Evening (5 PM - 8 PM)" selected>Evening (5 PM - 8 PM)</option>
+              <option value="Midnight Surprise (11 PM - 12 AM)">Midnight Surprise (+₹100)</option>
+            </select>
+          </div>
+          <div class="span-2">
+            <label for="personalMsg">Personalised Message Card</label>
+            <textarea id="personalMsg" rows="2" placeholder="Write a heartfelt note to print on the complimentary floral card..."></textarea>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button type="submit" class="btn btn-primary">Review Order Details &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Review Complete Order (SRS 3.2.3.4) -->
+      <div id="checkoutStep2" class="wizard-body hidden">
+        <div id="reviewSummaryBox" class="review-box"></div>
+        <div class="wizard-actions">
+          <button type="button" class="btn btn-outline" id="backToStep1Btn">&larr; Edit Delivery Details</button>
+          <button type="button" class="btn btn-primary" id="goToPaymentBtn">Confirm &amp; Proceed to Payment &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment Gateway (SRS 3.2.4 & 3.2.6) -->
+      <div id="checkoutStep3" class="wizard-body hidden">
+        <div class="payment-layout">
+          <div>
+            <label>Select Payment Method (SRS 3.2.4.1)</label>
+            <div class="pay-methods" id="payMethods">
+              <label class="pay-option"><input type="radio" name="payMethod" value="UPI" checked /> UPI / QR (GPay, PhonePe, BHIM)</label>
+              <label class="pay-option"><input type="radio" name="payMethod" value="Debit / Credit Card" /> Debit / Credit Card (Visa, MasterCard, RuPay)</label>
+              <label class="pay-option"><input type="radio" name="payMethod" value="Net Banking" /> Net Banking</label>
+              <label class="pay-option"><input type="radio" name="payMethod" value="Digital Wallet" /> Digital Wallet (Paytm, Amazon Pay)</label>
+              <label class="pay-option"><input type="radio" name="payMethod" value="Cash on Delivery" /> Cash on Delivery (COD)</label>
+            </div>
+
+            <div class="demo-box">
+              <label for="simOutcome">Gateway Test Scenario (for SRS 3.2.6 Demo)</label>
+              <select id="simOutcome">
+                <option value="success">Normal Secure Payment (Success)</option>
+                <option value="fail">Simulate Declined Card / UPI Failure (3.2.6.1)</option>
+                <option value="network_drop">Simulate Network Drop After Payment (3.2.6.2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card invoice-mini">
+            <h4>Payable Breakdown</h4>
+            <div id="paymentTotalsBox"></div>
+            <button type="button" class="btn btn-primary btn-block" id="payNowBtn" style="margin-top: 12px;">
+              Pay Securely &amp; Confirm Order
+            </button>
+            <button type="button" class="btn btn-outline btn-block hidden" id="reconcileOrderBtn" style="margin-top: 8px;">
+              Verify Payment &amp; Restore Order
+            </button>
+            <button type="button" class="btn btn-outline btn-block hidden" id="refundOrphanBtn" style="margin-top: 6px;">
+              Request Instant Refund
+            </button>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button type="button" class="btn btn-outline" id="backToStep2Btn">&larr; Back to Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAX INVOICE VIEW & DOWNLOAD -->
+  <div id="invoiceModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="invoiceModal"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>GST Tax Invoice</h3>
+        <button class="icon-btn" data-close="invoiceModal">&times;</button>
+      </div>
+      <div id="invoiceModalBody"></div>
+      <div class="wizard-actions">
+        <button class="btn btn-primary" id="downloadInvoiceBtn">Download Standalone Invoice (.html)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CANCEL ORDER & REFUND -->
+  <div id="cancelModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="cancelModal"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Cancel Order &amp; Request Refund</h3>
+        <button class="icon-btn" data-close="cancelModal">&times;</button>
+      </div>
+      <form id="cancelOrderForm" class="auth-form">
+        <p class="muted">Cancelling a confirmed order automatically restores flower stock and initiates a full policy refund for online payments.</p>
+        <label for="cancelReason">Cancellation Reason</label>
+        <input type="text" id="cancelReason" value="Delivery schedule changed" required />
+        <button type="submit" class="btn btn-danger btn-block">Confirm Cancellation</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 FloraCraft — Online Florist Shop System (OFSS)</span>
+      <span>Prepared by Sagar Sharma • CSE 5th Semester, Techno Main Salt Lake</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

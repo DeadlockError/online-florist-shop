@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#F6F2FA"/><stop offset="100%" stop-color="#E8DFF2"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#CFE7EB" stop-opacity="0.75"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#B9DCE3" stop-opacity="0.8"/></linearGradient>
+  </defs>
+  <rect width="400" height="320" rx="20" fill="url(#bg2)"/>
+  <path d="M200 265 Q195 160 175 75 M202 265 Q215 150 232 82" stroke="#366B47" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="165" cy="245" rx="34" ry="12" transform="rotate(-15 165 245)" fill="#3F7A53"/>
+  <ellipse cx="235" cy="245" rx="34" ry="12" transform="rotate(15 235 245)" fill="#3F7A53"/>
+  <!-- Glass Vase -->
+  <rect x="155" y="180" width="90" height="106" rx="14" fill="url(#glass)" stroke="#9CC4CC" stroke-width="2.5"/>
+  <rect x="160" y="218" width="80" height="62" rx="10" fill="#BCE0E6" opacity="0.45"/>
+  <!-- Orchid Blooms -->
+  <g transform="translate(175,92)">
+    <ellipse cx="-16" cy="0" rx="15" ry="10" fill="#8E44AD"/><ellipse cx="16" cy="0" rx="15" ry="10" fill="#8E44AD"/>
+    <ellipse cx="0" cy="-16" rx="11" ry="15" fill="#9B59B6"/><ellipse cx="-10" cy="14" rx="10" ry="13" fill="#A569BD"/><ellipse cx="10" cy="14" rx="10" ry="13" fill="#A569BD"/>
+    <circle r="6" fill="#F4D03F"/>
+  </g>
+  <g transform="translate(228,108)">
+    <ellipse cx="-15" cy="0" rx="14" ry="9" fill="#7D3C98"/><ellipse cx="15" cy="0" rx="14" ry="9" fill="#7D3C98"/>
+    <ellipse cx="0" cy="-15" rx="10" ry="14" fill="#9B59B6"/><ellipse cx="-9" cy="13" rx="9" ry="12" fill="#BB8FCE"/><ellipse cx="9" cy="13" rx="9" ry="12" fill="#BB8FCE"/>
+    <circle r="5.5" fill="#F4D03F"/>
+  </g>
+  <g transform="translate(198,142)">
+    <ellipse cx="-17" cy="0" rx="16" ry="11" fill="#8E44AD"/><ellipse cx="17" cy="0" rx="16" ry="11" fill="#8E44AD"/>
+    <ellipse cx="0" cy="-17" rx="12" ry="16" fill="#A569BD"/><ellipse cx="-11" cy="15" rx="11" ry="14" fill="#BB8FCE"/><ellipse cx="11" cy="15" rx="11" ry="14" fill="#BB8FCE"/>
+    <circle r="6.5" fill="#F1C40F"/>
+  </g>
+</svg>

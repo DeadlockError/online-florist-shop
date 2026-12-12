@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <defs><radialGradient id="bg4" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#FDF4F7"/><stop offset="100%" stop-color="#F5E1E8"/></radialGradient></defs>
+  <rect width="400" height="320" rx="20" fill="url(#bg4)"/>
+  <path d="M162 128 Q175 210 200 282 M200 102 L200 282 M238 128 Q225 210 200 282" stroke="#3B7A54" stroke-width="5" fill="none"/>
+  <path d="M160 225 Q140 175 162 155 Q172 195 178 228 Z" fill="#4C9167"/>
+  <path d="M240 225 Q260 175 238 155 Q228 195 222 228 Z" fill="#4C9167"/>
+  <polygon points="145,185 255,185 220,288 180,288" fill="#EFE4DB"/>
+  <path d="M175 225 Q200 234 225 225" stroke="#D97B93" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Tulips -->
+  <g transform="translate(200,98)">
+    <path d="M-20,0 C-20,-30 -5,-38 0,-42 C5,-38 20,-30 20,0 C20,18 -20,18 -20,0 Z" fill="#F29CB4"/>
+    <path d="M-12,-4 C-12,-28 0,-36 0,-36 C0,-36 12,-28 12,-4 C12,12 -12,12 -12,-4 Z" fill="#F7B7C9"/>
+  </g>
+  <g transform="translate(158,125) rotate(-14)">
+    <path d="M-18,0 C-18,-26 -4,-34 0,-38 C4,-34 18,-26 18,0 C18,16 -18,16 -18,0 Z" fill="#EA84A1"/>
+    <path d="M-10,-3 C-10,-24 0,-32 0,-32 C0,-32 10,-24 10,-3 C10,10 -10,10 -10,-3 Z" fill="#F5ADC1"/>
+  </g>
+  <g transform="translate(242,125) rotate(14)">
+    <path d="M-18,0 C-18,-26 -4,-34 0,-38 C4,-34 18,-26 18,0 C18,16 -18,16 -18,0 Z" fill="#EA84A1"/>
+    <path d="M-10,-3 C-10,-24 0,-32 0,-32 C0,-32 10,-24 10,-3 C10,10 -10,10 -10,-3 Z" fill="#F5ADC1"/>
+  </g>
+</svg>

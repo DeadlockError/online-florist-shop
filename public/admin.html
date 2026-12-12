@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraCraft — Backend &amp; Admin Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <div>
+          <span class="brand-name">FloraCraft Backend</span>
+          <span class="brand-sub">Administrator Control Panel</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="health-badge" id="healthBadge" title="System Service Health">
+          <span class="dot"></span> Checking Health
+        </span>
+        <div id="adminSessionControls"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <main class="container section-block">
+    <!-- ADMIN AUTHENTICATION GATE (Strictly Admin Only) -->
+    <div id="adminAuthGate" class="card" style="max-width: 460px; margin: 36px auto;">
+      <h2>Administrator Sign In</h2>
+      <p class="muted" style="margin-top: 6px;">
+        Restricted area. Only authorized Administrator accounts can access the backend panel, product inventory, order dispatch, and SQLite database.
+      </p>
+      <div id="adminGateAlert" class="alert hidden" style="margin: 12px 0;"></div>
+      <form id="adminGateForm" style="display: grid; gap: 10px; margin-top: 12px;">
+        <div>
+          <label for="adminGateEmail">Administrator Email</label>
+          <input type="email" id="adminGateEmail" placeholder="admin@example.com" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="adminGatePassword">Administrator Password</label>
+          <input type="password" id="adminGatePassword" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Backend Panel</button>
+      </form>
+    </div>
+
+    <!-- ADMIN BACKEND WORKSPACE (Hidden & unpopulated until admin verified) -->
+    <div id="adminWorkspace" class="hidden">
+      <div class="section-header">
+        <div>
+          <h2>Backend &amp; Administrator Control Panel</h2>
+          <p class="muted">Manage product catalogue, stock status, delivery assignments, SQLite tables, health alerts, and backups.</p>
+        </div>
+        <div class="admin-top-actions">
+          <a href="/api/admin/export-csv" class="btn btn-outline btn-sm">Export Sales CSV</a>
+          <button class="btn btn-primary btn-sm" id="runBackupBtn">Run Backup Now</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-admin-tab="products">Product &amp; Inventory</button>
+        <button class="tab-btn" data-admin-tab="orders">Orders &amp; Deliveries</button>
+        <button class="tab-btn" data-admin-tab="database">Database &amp; API Inspector</button>
+        <button class="tab-btn" data-admin-tab="system">System Health, Backups &amp; Logs</button>
+      </div>
+
+      <!-- Tab 1: Products & Inventory -->
+      <div id="adminTabProducts" class="admin-panel">
+        <form id="addProductForm" class="card form-card">
+          <h3>Add New Floral Product</h3>
+          <div class="form-grid-4">
+            <div>
+              <label for="prodName">Product Title *</label>
+              <input type="text" id="prodName" placeholder="e.g. Golden Sunflower Basket" required />
+            </div>
+            <div>
+              <label for="prodCategory">Category</label>
+              <select id="prodCategory">
+                <option>Fresh Bouquet</option>
+                <option>Vase Arrangement</option>
+                <option>Flower Basket</option>
+                <option>Potted Plant</option>
+                <option>Gift Box with Flowers</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodOccasion">Occasion</label>
+              <select id="prodOccasion">
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Mother's Day</option>
+                <option>Wedding &amp; Engagement</option>
+                <option>Housewarming</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodFlower">Flower Type</label>
+              <select id="prodFlower">
+                <option>Roses</option>
+                <option>Sunflowers</option>
+                <option>Orchids</option>
+                <option>Tulips</option>
+                <option>Lilies</option>
+                <option>Mixed Seasonal</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodColour">Colour</label>
+              <select id="prodColour">
+                <option>Red</option>
+                <option>Yellow</option>
+                <option>Pink</option>
+                <option>Purple</option>
+                <option>White</option>
+                <option>Green</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodPrice">Price (₹) *</label>
+              <input type="number" id="prodPrice" min="50" value="1450" required />
+            </div>
+            <div>
+              <label for="prodStock">Initial Stock *</label>
+              <input type="number" id="prodStock" min="0" value="20" required />
+            </div>
+            <div>
+              <label for="prodImage">Artwork Illustration</label>
+              <select id="prodImage">
+                <option value="/images/sunflower-bouquet.svg">Sunflower Bouquet</option>
+                <option value="/images/red-rose-bouquet.svg">Red Rose Bouquet</option>
+                <option value="/images/orchid-vase.svg">Orchid Vase</option>
+                <option value="/images/pastel-tulips.svg">Pastel Tulips</option>
+                <option value="/images/white-lily-vase.svg">White Lily Vase</option>
+                <option value="/images/carnation-basket.svg">Carnation Basket</option>
+                <option value="/images/peace-lily-plant.svg">Peace Lily Plant</option>
+                <option value="/images/rose-gift-box.svg">Rose Gift Box</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-end">
+            <input type="text" id="prodDesc" placeholder="Short product description..." class="grow" />
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+
+        <div class="table-wrap card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category / Occasion</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Orders & Deliveries -->
+      <div id="adminTabOrders" class="admin-panel hidden">
+        <div class="table-wrap card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Recipient &amp; Slot</th>
+                <th>Total / Payment</th>
+                <th>Delivery Staff</th>
+                <th>Order Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Database & API Inspector -->
+      <div id="adminTabDatabase" class="admin-panel hidden">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <div>
+              <h3>SQLite Database Explorer (ofss.db)</h3>
+              <p class="muted">Inspect live rows across Data Dictionary tables and supporting backend stores.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="refreshDbBtn">Refresh Tables</button>
+          </div>
+          <div class="category-pills" id="dbTablePills">
+            <button class="cat-pill active" data-db-table="users_table">users_table</button>
+            <button class="cat-pill" data-db-table="products_table">products_table</button>
+            <button class="cat-pill" data-db-table="orders_table">orders_table</button>
+            <button class="cat-pill" data-db-table="payments">payments</button>
+            <button class="cat-pill" data-db-table="reviews">reviews</button>
+            <button class="cat-pill" data-db-table="otps">otps</button>
+          </div>
+          <div id="dbTableWrap" class="table-wrap"></div>
+        </div>
+
+        <div class="system-grid">
+          <div class="card">
+            <h3>Read-Only SQL Query Runner (SELECT)</h3>
+            <form id="sqlQueryForm" style="display: grid; gap: 10px; margin-top: 10px;">
+              <textarea id="sqlInput" rows="3">SELECT order_id, order_code, recipient_name, delivery_date, status FROM orders_table ORDER BY order_id DESC;</textarea>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Run SELECT Query</button>
+                <button type="button" class="btn btn-outline btn-sm" data-sql-preset="SELECT user_id, name, email, role FROM users_table;">users_table</button>
+                <button type="button" class="btn btn-outline btn-sm" data-sql-preset="SELECT product_id, name, price, category, stock_status, stock FROM products_table;">products_table</button>
+              </div>
+            </form>
+            <div id="sqlResultWrap" class="table-wrap" style="margin-top: 12px;"></div>
+          </div>
+          <div class="card">
+            <h3>Live Data Dictionary Payload (admin_dashboard_data)</h3>
+            <pre id="dashboardJsonPre" class="json-pre"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: System Health, Backups & Activity Logs -->
+      <div id="adminTabSystem" class="admin-panel hidden">
+        <div class="system-grid">
+          <div class="card">
+            <h3>Service Health Monitor (SRS 3.2.6.4)</h3>
+            <div id="healthMonitorList" class="health-list"></div>
+            <div class="btn-row" style="margin-top: 12px;">
+              <button class="btn btn-outline btn-sm" id="toggleGatewayBtn">Toggle Gateway Fault</button>
+              <button class="btn btn-outline btn-sm" id="toggleDeliveryBtn">Toggle Delivery Service Fault</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Database Backup Snapshots (SRS 3.2.6.5)</h3>
+            <ul id="backupList" class="simple-list"></ul>
+          </div>
+        </div>
+
+        <div class="system-grid" style="margin-top: 16px;">
+          <div class="card">
+            <h3>Administrator Alerts</h3>
+            <ul id="alertsList" class="simple-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Recent Activity Logs</h3>
+            <ul id="activityLogList" class="simple-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 FloraCraft — Online Florist Shop Backend Console</span>
+      <span>Authorized Administrators Only</span>
+    </div>
+  </footer>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

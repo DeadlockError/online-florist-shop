@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <defs><radialGradient id="bg5" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#F7F8F5"/><stop offset="100%" stop-color="#E5E9E0"/></radialGradient></defs>
+  <rect width="400" height="320" rx="20" fill="url(#bg5)"/>
+  <path d="M172 135 L195 205 M200 110 L200 205 M228 135 L205 205" stroke="#366B47" stroke-width="5"/>
+  <!-- Ceramic Vase -->
+  <path d="M158 190 L242 190 L252 272 Q252 288 232 288 L168 288 Q148 288 148 272 Z" fill="#D9D4C7" stroke="#BFB8A8" stroke-width="2"/>
+  <rect x="160" y="182" width="80" height="14" rx="5" fill="#C7C1B2"/>
+  <!-- Lilies -->
+  <g transform="translate(200,104)">
+    <ellipse rx="12" ry="32" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="32" transform="rotate(60)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="32" transform="rotate(120)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <circle r="6" fill="#E3B938"/>
+  </g>
+  <g transform="translate(158,136) scale(0.85)">
+    <ellipse rx="12" ry="30" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="30" transform="rotate(60)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="30" transform="rotate(120)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <circle r="5" fill="#E3B938"/>
+  </g>
+  <g transform="translate(242,136) scale(0.85)">
+    <ellipse rx="12" ry="30" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="30" transform="rotate(60)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <ellipse rx="12" ry="30" transform="rotate(120)" fill="#FFFFFF" stroke="#DCE3D8" stroke-width="1.5"/>
+    <circle r="5" fill="#E3B938"/>
+  </g>
+</svg>
